@@ -26,4 +26,3 @@ keywords_list,str,Keywords describing the movie,keywords_curated.csv,Joined on t
 avg_rating,float64,Average user rating for the movie,ratings.csv,Calculated as mean rating grouped by movieId,Movies without ratings have missing values
 rating_count,float64,Number of user ratings received,ratings.csv,Calculated as count of ratings grouped by movieId,Some movies have very few ratings
 rating_std,float64,Standard deviation of ratings,ratings.csv,Standard deviation grouped by movieId,Measures variation in viewer opinions
-high_revenue,int64,,,,
