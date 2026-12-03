@@ -5,7 +5,7 @@ imdb_id,str,IMDb movie identifier,movies_metadata,Original source column,Used fo
 title,str,Movie title,movies_metadata,Original source column,
 original_title,str,,,,
 original_language,str,Original language of the movie,movies_metadata,Original source column,
-release_date,str,Movie release date,movies_metadata,Converted to datetime format,Some missing values may exist
+release_date,datetime64[us],Movie release date,movies_metadata,Converted to datetime format,Some missing values may exist
 runtime,float64,Movie runtime in minutes,movies_metadata,Original source column,Some values equal 0
 budget,int64,Production budget of the movie,movies_metadata,Original source column,Many records contain a value of 0
 revenue,float64,Box office revenue reported for the movie,movies_metadata,Original source column,Many observations contain a value of 0 which may represent missing or unreported financial information
@@ -26,3 +26,8 @@ keywords_list,str,Keywords describing the movie,keywords_curated.csv,Joined on t
 avg_rating,float64,Average user rating for the movie,ratings.csv,Calculated as mean rating grouped by movieId,Movies without ratings have missing values
 rating_count,float64,Number of user ratings received,ratings.csv,Calculated as count of ratings grouped by movieId,Some movies have very few ratings
 rating_std,float64,Standard deviation of ratings,ratings.csv,Standard deviation grouped by movieId,Measures variation in viewer opinions
+release_month,int32,,,,
+movie_age,int64,,,,
+high_revenue,int64,,,,
+profit,float64,,,,
+budget_category,category,,,,
