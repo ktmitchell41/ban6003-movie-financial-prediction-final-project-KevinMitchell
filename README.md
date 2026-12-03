@@ -1,83 +1,178 @@
-# BAN 6003 Final Project Option 1: Movies and Audience Ratings
+### Movie Revenue and Profitability Prediction
 
-**BAN 6003: Data Management and Analytics Integration**  
-**Final Project GitHub Template**
+## Project Overview
 
-This repository contains the project starter notebook, curated data files, environment files, and output folders for the Movies final project option.
+This project evaluates whether movie revenue and profitability can be predicted using information available before and after a movie's release. Movie metadata, cast and crew information, audience ratings, and descriptive keyword data were integrated into a single Analytical Base Table (ABT) and used to develop machine learning models for revenue and profitability forecasting.
 
-Detailed project instructions, milestone requirements, due dates, rubric, report guide, and presentation guide are provided in Canvas/LMS.
+The project compares historical post-release models with pre-production forecasting models to determine how accurately studio decision makers can predict financial outcomes before committing production resources.
 
-## Start Here
+## Business Problem
 
-Open:
+Movie studios invest significant resources in film development with limited certainty regarding financial outcomes. The objective of this project is to determine whether movie characteristics, production attributes, and audience-related information can be used to predict:
 
-```bash
-notebooks/movies_project_starter.ipynb
-```
+Whether a movie will generate above-median revenue
+Whether a movie will be profitable
 
-The notebook includes starter sections for:
+These predictions can support investment prioritization, risk assessment, and project evaluation.
 
-- loading the data
-- basic data profiling
-- Milestone 1
-- Milestone 2
-- Milestone 3
-- final interpretation, ethics, and recommendations
+## Data Sources
 
-The starter notebook is not a finished project. Replace placeholders, add your own code, explain your decisions, and build your own final report.
+The project integrates the following datasets:
 
-## Data
+Dataset	Description:
+movies_metadata.csv	Movie characteristics, financials, genres, and release information
+credits_curated.csv	Director and cast information
+keywords_curated.csv	Movie keyword metadata
+ratings.csv	MovieLens audience ratings
+links.csv	Mapping table for MovieLens, IMDb, and TMDB identifiers
 
-The curated CSV files are in:
+The final analytical base table contains one row per movie.
 
-```bash
-data/
-```
+## Repository Structure
+.
+├── data/
+│ ├── credits_curated.csv
+│ ├── keywords_curated.csv
+│ ├── links.csv
+│ ├── movies_metadata.csv
+│ └── ratings.csv
+│
+├── notebooks/
+│ └── movies_success_predictions.ipynb
+│
+├── outputs/
+│ ├── abtFinal.csv
+│ ├── abtPrelim.csv
+│ ├── combined_model_comparison.csv
+│ ├── data_dictionary.csv
+│ └── profitability_model_comparison.csv
+│ └── revenue_model_comparison.csv
+│
+├── sql/
+│ └── sql_validation_queries.sql
+│
+├── reports/
+│ └── movies_final_project.html
+│
+└── README.md
 
-This option uses movie metadata, user ratings, links, credits, and keywords. A common final ABT is one row per movie.
+### Setup Instructions
 
-Important: `ratings.csv` is rating-event-level, not movie-level. Aggregate ratings by `movieId` before merging ratings into a movie-level ABT.
+## Prerequisites
+The analysis was developed using:
+Python 3.12.13
+Jupyter Notebook
+Pandas
+NumPy
+SQLite
+Scikit-Learn
 
-See `data/README.md` for row meaning, expected keys, and join guidance for each file.
+Install Required Packages: 
+pip install -r requirements.txt
 
-## Working Environment
+## GitHub Codespaces Setup
 
-Recommended path:
+Clone or fork the repository
+Open the repository in GitHub Codespaces
+Allow the environment to finish installing dependencies
+Open the notebook located in: notebooks/movie_success_prediction.ipynb
+Select the project's Python kernel
+Run all notebook cells from top to bottom
 
-1. Create your own repository from this template.
-2. Open the repository in GitHub Codespaces.
-3. Wait for dependencies to install automatically.
-4. Open the starter notebook.
-5. Run cells from top to bottom.
+## Local Setup
 
-Local path:
+Clone the repository:git clone <repository-url> cd <repository-name>
+Create and activate a virtual environment: python -m venv .venv
+Install dependencies: pip install -r requirements.txt
+Launch Jupyter
+Open: notebooks/movie_success_prediction.ipynb
 
-```bash
-conda activate base
-python -m pip install -r requirements.txt
-code .
-```
+## Running the Project
+The notebook is designed to be executed sequentially from top to bottom.
 
-## Expected Repository Organization
+Running the notebook performs the following tasks:
+Loads and validates source datasets.
+Profiles and assesses data quality.
+Aggregates user-level ratings to the movie level.
+Integrates source files into an Analytical Base Table (ABT).
+Performs Python and SQL validation checks.
+Creates derived variables and target outcomes.
+Trains revenue prediction models.
+Trains profitability prediction models.
+Generates model comparison outputs.
+Produces final project deliverables.
 
-Use the existing folders:
+Successful execution creates files in: outputs/
 
-- `notebooks/`: your project notebook
-- `data/`: provided data files
-- `outputs/`: final ABT, data dictionary, model metrics, or exported outputs
-- `reports/`: HTML report or other final report files
+Expected outputs include:
+abtFinal.csv
+abtPrelim.csv
+combined_model_comparison.csv
+data_dictionary.csv
+profitability_model_comparison.csv
+revenue_model_comparison.csv
 
-## Final Submission
+Additional reports and exported notebook artifacts may be stored in: reports/
 
-Submit your GitHub repository link through Canvas.
 
-Your final repository should include:
 
-- final notebook `.ipynb`
-- HTML report exported from the notebook
-- final ABT, if required
-- data dictionary
-- model metrics or structured analysis outputs
-- presentation or recording, according to Canvas instructions
 
-If your repository is private, make sure the instructor has access before submitting the link.
+### Analytical Workflow
+1. Validate source datasets
+2. Profile and assess data quality
+3. Aggregate rating-level data to the movie level
+4. Integrate data sources into a single ABT
+5. Validate ABT integrity using Python and SQL
+6. Create derived features and target variables
+7. Build and evaluate machine learning models
+8. Interpret results and develop business recommendations
+
+### Models Developed
+## Revenue Models
+Historical Revenue Model
+Pre-Production Revenue Model
+
+Target: high_revenue
+Revenue greater than or equal to the dataset median.
+
+## Profitability Models
+Historical Profitability Model
+Pre-Production Profitability Model
+
+Target: profitability
+Revenue minus budget greater than zero.
+
+All models use Random Forest Classification.
+
+### Key Findings
+Historical revenue prediction achieved the strongest overall performance.
+Revenue prediction was more accurate than profitability prediction.
+Pre-production models demonstrated meaningful predictive power despite using only information available before release.
+Historical audience engagement metrics substantially improved predictive performance.
+Revenue and profitability represent different dimensions of movie success and should be evaluated separately.
+
+
+### Outputs
+
+The outputs directory contains:
+
+Final Analytical Base Table (ABT)
+Preliminary Analytical Base Table (ABT)
+Combined Model Comparison Metrics
+Data Dictionary
+Revenue Model Comparison Metrics
+Profitability Model Comparison Metrics
+
+
+### Technologies Used
+Python
+Pandas
+NumPy
+SQLite
+Scikit-Learn
+Jupyter Notebook
+
+### Author
+
+## Kevin Mitchell
+
